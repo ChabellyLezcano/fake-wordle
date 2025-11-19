@@ -1,0 +1,226 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-main: #121213;
+  --bg-tile: #121213;
+  --border-tile: #3a3a3c;
+  --text-main: #d7dadc;
+  --green: #6aaa64;
+  --yellow: #c9b458;
+  --gray: #3a3a3c;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 500px;
+  padding: 1rem;
+}
+
+/* HEADER */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #3a3a3c;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+.logo span {
+  font-weight: 400;
+  opacity: 0.7;
+  margin-left: 0.35rem;
+}
+
+.stats {
+  font-size: 0.75rem;
+  display: flex;
+  gap: 0.75rem;
+  opacity: 0.8;
+}
+
+/* BOARD */
+
+.board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 1rem 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.35rem;
+}
+
+.tile {
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--border-tile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.tile.correct {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.tile.present {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #fff;
+}
+
+.tile.absent {
+  background: var(--gray);
+  border-color: var(--gray);
+  color: #fff;
+}
+
+/* CONTROLS */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.guess-form {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.guess-input {
+  flex: 1;
+  padding: 0.45rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #3a3a3c;
+  background: #1a1a1b;
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.guess-input:focus {
+  outline: 2px solid #538d4e;
+}
+
+.btn {
+  border: none;
+  border-radius: 4px;
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #3a3a3c;
+  color: #fff;
+}
+
+.btn.primary {
+  background: #538d4e;
+}
+
+.btn.secondary {
+  background: #787c7e;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.error {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: #facc15;
+}
+
+/* RESULT */
+
+.result {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.actions {
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* KEYBOARD */
+
+.keyboard {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.key {
+  min-width: 1.9rem;
+  padding: 0.35rem 0.25rem;
+  border-radius: 4px;
+  border: none;
+  background: #818384;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: default;
+}
+
+.key.correct {
+  background: var(--green);
+}
+
+.key.present {
+  background: var(--yellow);
+}
+
+.key.absent {
+  background: #3a3a3c;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 400px) {
+  .tile {
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.2rem;
+  }
+}

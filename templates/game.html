@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="app">
+  <header class="app-header">
+    <h1 class="logo">FAKE<span>WORDLE</span></h1>
+    <div class="stats">
+      <span>Games: {{ state.total_games }}</span>
+      <span>Wins: {{ state.total_wins }}</span>
+    </div>
+  </header>
+
+  <!-- Game board -->
+  <section class="board">
+    {# Filled rows for each attempt #}
+    {% for attempt in state.attempts %}
+      <div class="row">
+        {% for idx in range(word_length) %}
+          {% set ch = attempt.word[idx] %}
+          {% set status = attempt.result[idx] %}
+          <div class="tile {{ status }}">
+            {{ ch }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+
+    {# Empty rows until we reach max_attempts #}
+    {% for i in range(max_attempts - state.attempts|length) %}
+      <div class="row empty">
+        {% for j in range(word_length) %}
+          <div class="tile"></div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </section>
+
+  {% if state.status == "playing" %}
+    <!-- Input controls shown while the game is ongoing -->
+    <section class="controls">
+      <form method="POST" class="guess-form">
+        <input type="hidden" name="action" value="guess">
+        <input
+          type="text"
+          name="guess"
+          maxlength="{{ word_length }}"
+          minlength="{{ word_length }}"
+          required
+          autofocus
+          autocomplete="off"
+          class="guess-input"
+          placeholder="Type a {{ word_length }}-letter word"
+        >
+        <button type="submit" class="btn primary">Enter</button>
+      </form>
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% endif %}
+    </section>
+  {% else %}
+    <!-- Result section shown when the game is finished -->
+    <section class="result">
+      {% if state.status == "won" %}
+        <h2>You won! 🎉</h2>
+      {% else %}
+        <h2>You lost 💀</h2>
+      {% endif %}
+      <p>The word was: <strong>{{ state.solution }}</strong></p>
+
+      <form method="POST" class="actions">
+        <button type="submit" name="action" value="new_word" class="btn primary">
+          Play again
+        </button>
+        <button type="submit" name="action" value="end_session" class="btn secondary">
+          End session
+        </button>
+      </form>
+    </section>
+  {% endif %}
+
+  <!-- On-screen keyboard (clickable) -->
+  <section class="keyboard" data-word-length="{{ word_length }}">
+    {% for row in keyboard_rows %}
+      <div class="keyboard-row">
+        {% for key in row %}
+          {% set status = keyboard_map.get(key) %}
+          <button
+            class="key {{ status if status else '' }}"
+            type="button"
+            data-key="{{ key }}"
+          >
+            {{ key }}
+          </button>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </section>
+
+  <!-- Small inline script to handle clicks on the keyboard -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const keyboard = document.querySelector(".keyboard");
+      const input = document.querySelector(".guess-input");
+      const form = document.querySelector(".guess-form");
+
+      // If the game is finished, there is no input/form
+      if (!keyboard || !input || !form) return;
+
+      const maxLen = parseInt(keyboard.dataset.wordLength, 10) || 5;
+
+      keyboard.addEventListener("click", (event) => {
+        const btn = event.target.closest(".key");
+        if (!btn) return;
+
+        const key = btn.dataset.key;
+        if (!key) return;
+
+        if (key === "ENTER") {
+          // Submit the existing form (POST to "/")
+          if (input.value.length === maxLen) {
+            form.submit();
+          }
+          return;
+        }
+
+        if (key === "DEL") {
+          input.value = input.value.slice(0, -1);
+          input.focus();
+          return;
+        }
+
+        // Normal letter
+        if (key.length === 1 && /[A-Z]/.test(key)) {
+          if (input.value.length < maxLen) {
+            input.value += key;
+          }
+          input.focus();
+        }
+      });
+    });
+  </script>
+</main>
+{% endblock %}
